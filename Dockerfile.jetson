@@ -1,0 +1,22 @@
+ARG BASE_IMAGE=nvcr.io/nvidia/l4t-pytorch:r32.7.1-pth1.10-py3
+FROM ${BASE_IMAGE}
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    OPENBLAS_CORETYPE=ARMV8
+
+WORKDIR /workspace/deploy
+
+# Minimal system deps
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libxml2-dev \
+    libxslt1-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements-deploy.txt .
+RUN pip3 install --no-cache-dir -r requirements-deploy.txt
+
+COPY sv_deploy/ ./sv_deploy/
+COPY scripts/ ./scripts/
+
+ENV PYTHONPATH=/workspace/deploy:${PYTHONPATH}
