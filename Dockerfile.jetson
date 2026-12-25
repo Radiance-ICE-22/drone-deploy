@@ -13,6 +13,7 @@ RUN rm -rf /etc/apt/sources.list.d/*kitware* \
     && apt-get update && apt-get install -y --no-install-recommends \
     libxml2-dev \
     libxslt1-dev \
+    python3-lxml \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements-deploy.txt .
