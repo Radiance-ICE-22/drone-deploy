@@ -2,7 +2,7 @@
 name = "drone-deploy"
 version = "0.1.0"
 description = "Deployment package and container tooling for drone onboard systems"
-requires-python = ">=3.6"
+requires-python = ">=3.6.2"
 dependencies = [
     "pymavlink==2.4.38; python_version < '3.7'",
     "pymavlink>=2.4.38; python_version >= '3.7'",
@@ -10,6 +10,10 @@ dependencies = [
     "pyyaml>=5.4.1; python_version >= '3.7'",
     "lxml==4.9.4; python_version < '3.7'",
     "lxml>=4.9.4; python_version >= '3.7'",
+    "torch==1.10.0; python_version < '3.7'",
+    "torch>=1.10.0; python_version >= '3.7'",
+    "numpy==1.19.5; python_version < '3.7'",
+    "numpy>=1.19.5; python_version >= '3.7'",
 ]
 
 [dependency-groups]
