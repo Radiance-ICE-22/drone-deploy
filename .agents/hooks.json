@@ -1,0 +1,18 @@
+{
+  "adr-commit-watcher": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 ./hooks/adr_commit_check.py",
+        "timeout": 10
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 ./hooks/adr_commit_check.py",
+        "timeout": 10
+      }
+    ]
+  }
+}
